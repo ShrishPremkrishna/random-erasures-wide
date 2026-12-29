@@ -1,0 +1,152 @@
+\section{The proof from five propositions}\label{sec:assembly}
+\subsection*{Two costs}
+Let
+\[
+ \delta=\kappa-\E\abs T,\qquad A=\E(1-g_I\sgn T)\min(\abs T,2),\qquad D=\delta-c\,b+A .
+\]
+Here $c=.025$ in the odd and $c=.0264$ in the mean zero case. By Lemma~\ref{lem:sparse} below $\delta\ge cb$, and $A\ge0$ since $\abs{g_I}\le1$. So $D\ge0$. Also $y=\E g_IT\le\E\abs T=\kappa-\delta\le\kappa$.
+
+\subsection*{The norms and the smoothed sign}
+For a polynomial $P=\sum_S\widehat P_SX_S$ let $P_2$ be its part of degree two and
+\[
+ \np P^2=\sum_{\abs S\ne2}\Bigl(\frac{25}{16}\Bigr)^{(\abs S-3)_+}\widehat P_S^{\,2} .
+\]
+Every function on the cube is a polynomial, and $\E P^2\le\norm{P_2}^2+\np P^2$. For $L=1.7/\sqrt B$ put
+\[
+ s_L(u)=K\int_0^L\frac{\sin(tu)}t\,dt,\qquad\Pi(t)=\E\cos(tU)=\prod_i\cos(tv_i),\qquad\phi(t)=\E\cos(tT) .
+\]
+The \emph{smoothed sign} is $\eta(u)=\int_0^ue^{-\sigma^2s^2/2}\,ds$, and $\rho(u)=u-\eta(u)$. Both are odd and $0\le\eta(u)\le u$ for $u\ge0$.
+
+\subsection*{The propositions}
+The statements below do not use the assumption $\E\abs W\ge\Gamma$. They hold in both cases for every prediction $g$ and every unit vector $v$ with $v_i\ge0$ and $v_i^2\le mp$. Proposition~\ref{prop:resid} also uses $Q_{\{i\}}=yv_i$, and Proposition~\ref{prop:signed} uses of $y$ only that $\E\abs T\ge y_1$. There are two cases and a few ranges of $b$. Tables~\ref{tab:case} and~\ref{tab:range} list all constants. For $k>0$ let
+\[
+ \beta_k=\frac{Kk\,\Pi(L)}L+2dk\,K\int_{2dL}^\infty\frac{\phi(t)}{t^2}\,dt .
+\]
+
+\begin{lemma}[perturbation]\label{lem:perturb}
+Let $b$ be in one of the ranges of Table~\ref{tab:range}, $0<k\le k_0$ and $\varepsilon\ge0$. Let $W=kU+P-R(U)$ with a polynomial $P$ and a function $R$ such that
+\[
+ \E\abs W\le\E\abs{kU+P}-\E\abs{R(U)}+\frac\varepsilon k\,\E P^2 .
+\]
+Then
+\begin{equation}\label{eq:perturb}
+ \E\abs W\le\E Ws_L(U)+\E\bigl[s_L(U)R(U)-\abs{R(U)}\bigr]+\beta_k+\frac{(J_2+\varepsilon)\norm{P_2}^2+(J_3+\varepsilon)\np P^2}k .
+\end{equation}
+\end{lemma}
+
+\begin{proposition}[first order term]\label{prop:signed}
+In each range, for $0<k\le k_0$,
+\begin{equation}\label{eq:signed}
+ \E Ws_L(U)+\beta_k\le\Gamma-\ell D-\ell_b\,b .
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[degree two]\label{prop:two}
+In the mean zero case, in each range,
+\begin{equation}\label{eq:two}
+ \sum_{\abs S=2}Q_S^2\le z_2\,(D+e_2\,b) .
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[subtracting the smoothed sign]\label{prop:resid}
+Let $b\le.18$, let $y\ge.777$ in the odd case and $y\ge.7229$ in the mean zero case, and put $k=y/\sqrt{1-p}$. Then
+\begin{equation}\label{eq:resid}
+ \np{W-k\,\eta(U)}^2\le p^2(\rho_1b+\rho_2D) .
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[the two errors of the smoothed sign]\label{prop:smooth}
+For all real $u,q$ and $k>0$
+\begin{equation}\label{eq:cost}
+ \abs{k\eta(u)+q}\le\abs{ku+q}-k\abs{\rho(u)}+\frac{\varepsilon q^2}k ,
+\end{equation}
+and for $b\le.18$
+\begin{equation}\label{eq:cut}
+ k_0\,\E\bigl[s_L(U)\rho(U)-\abs{\rho(U)}\bigr]\le c_R\,b .
+\end{equation}
+\end{proposition}
+
+\begin{table}[ht]
+\caption{Constants of the two cases. The last column says where they are proved.}\label{tab:case}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+constant & meaning & odd & mean zero & proof\\
+\midrule
+$p_0$ & largest $p$ & $1/20$ & $1/50$ & \\
+$m$ & $v_i^2\le mp$ & $1.8$ & $2$ & \eqref{eq:m}\\
+$a_4,\ a_6$ & lower bound for $\phi$ & $.0354,\ .00126$ & $.0391,\ .002$ & Lemma~\ref{lem:char}\\
+$c$ & $\delta\ge cb$ & $.025$ & $.0264$ & Lemma~\ref{lem:sparse}\\
+$c_H$ & error of the smoothed sign on $T$ & $.00032$ & $.0001$ & Lemma~\ref{lem:smoothT}\\
+$k_0$ & largest $k$ & $.82$ & $.807$ & \eqref{eq:k0}\\
+$\ell$ & coefficient of $D$ in~\eqref{eq:signed} & $.37$ & $.54$ & Section~\ref{sec:signed}\\
+$\varepsilon$ & pointwise cost~\eqref{eq:cost} & $.11$ & $.069$ & Section~\ref{sec:smooth}\\
+$c_R$ & cutoff error~\eqref{eq:cut} & $.0002$ & $.00005$ & Section~\ref{sec:smooth}\\
+$\rho_1,\ \rho_2$ & the bound~\eqref{eq:resid} & $2.24,\ 33$ & $2.27,\ 34$ & Section~\ref{sec:smooth}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Constants of the ranges. The number $y_1$ is a lower bound for $y$ from~\eqref{eq:ylow}. The bound~\eqref{eq:tail} has the constants $\theta$ and $t_b$. In the odd case the degree two is empty and $J_2=J_3$.}\label{tab:range}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}llllllllll@{}}
+\toprule
+range & $b$ & $y_1$ & $J_2$ & $J_3$ & $\theta$ & $t_b$ & $\ell_b$ & $z_2$ & $e_2$\\
+\midrule
+$O_1$ & $[.4,1.8]$ & $.745$ & $2.8$ & $2.8$ & $.368$ & $.0017$ & $.012$ & --- & ---\\
+$O_2$ & $[.18,.4]$ & $.773$ & $2.2$ & $2.2$ & $.368$ & $.00001$ & $.0164$ & --- & ---\\
+$O_3$ & $(0,.18]$ & $.777$ & $2.1$ & $2.1$ & $.368$ & $.00001$ & $.0164$ & --- & ---\\
+\midrule
+$B_0$ & $[1.5,2]$ & $.7103$ & $1.68$ & $2.19$ & $.23$ & $.00125$ & $.018$ & $8.6$ & $.0411$\\
+$B_1$ & $[1,1.5]$ & $.7138$ & $1.68$ & $2.19$ & $.23$ & $.00125$ & $.018$ & $9$ & $.0391$\\
+$B_2$ & $[.5,1]$ & $.7173$ & $1.53$ & $1.97$ & $.23$ & $.00009$ & $.0191$ & $10.9$ & $.0372$\\
+$B_3$ & $[.18,.5]$ & $.7207$ & $1.49$ & $1.91$ & $.23$ & $.00009$ & $.0191$ & $10.7$ & $.0353$\\
+$B_4$ & $(0,.18]$ & $.7229$ & $1.47$ & $1.88$ & $.23$ & $.00009$ & $.0191$ & $10.7$ & $.034$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We derive a contradiction from $\Gamma\le\E\abs W$ in each range. In the odd case put $z_2=e_2=0$. By~\eqref{eq:m} the ranges cover all $b$. The largest $k$ below is $y/\sqrt{1-p}$, and
+\begin{equation}\label{eq:k0}
+ \frac y{\sqrt{1-p}}\le\frac\kappa{\sqrt{1-p_0}}\le k_0 .
+\end{equation}
+
+\emph{The first ranges.} Let $b\ge.18$. Use Lemma~\ref{lem:perturb} with $k=y$, $R=0$, $\varepsilon=0$ and $P=W-yU$. Then $P$ has no terms of degree zero and one, and $\norm{P_2}^2=p\sum_{\abs S=2}Q_S^2$. In the degrees $j\ge3$ we have $\widehat P_S=d^{j-1}Q_S$ and $(25/16)^{j-3}p^{j-1}\le p^2$, so $\np P^2\le p^2(1-y^2)$ by~\eqref{eq:Q}. With~\eqref{eq:signed} and~\eqref{eq:two}
+\[
+ 0\le-\Bigl(\ell-\frac{pJ_2z_2}{y_1}\Bigr)D-\Bigl(\ell_b-\frac{pJ_2z_2e_2}{y_1}\Bigr)b+\frac{p^2J_3(1-y_1^2)}{y_1} .
+\]
+This is false if, with $b_0$ the left end of the range,
+\begin{equation}\label{eq:first}
+ p_0J_2z_2\le\ell y_1,\qquad p_0^2J_3(1-y_1^2)<\bigl(\ell_by_1-p_0J_2z_2e_2\bigr)b_0 .
+\end{equation}
+
+\emph{The last range.} Let $b\le.18$. Use Lemma~\ref{lem:perturb} with $k=y/\sqrt{1-p}\ge y_1$, $R=k\rho$ and $P=W-k\eta(U)$. Its hypothesis is the mean of~\eqref{eq:cost} with $q=P$. As $\eta$ is odd, $\norm{P_2}^2=p\sum_{\abs S=2}Q_S^2$ as before. As $c_Rb\ge0$, \eqref{eq:cut} also holds with $k\le k_0$ in place of $k_0$. By~\eqref{eq:signed}, \eqref{eq:two}, \eqref{eq:resid} and~\eqref{eq:cut} we get a contradiction, since $b>0$, if
+\begin{equation}\label{eq:last}
+\begin{split}
+ p_0(J_2+\varepsilon)z_2+p_0^2(J_3+\varepsilon)\rho_2&\le\ell y_1,\\
+ p_0(J_2+\varepsilon)z_2e_2+p_0^2(J_3+\varepsilon)\rho_1&<(\ell_b-c_R)y_1 .
+\end{split}
+\end{equation}
+Table~\ref{tab:room} shows both sides of~\eqref{eq:first} and~\eqref{eq:last}. This proves~\eqref{eq:goal}.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Both sides of the final conditions, left sides rounded up and right sides rounded down. The last row of each case is~\eqref{eq:last}, the others are~\eqref{eq:first}. The decimals are arithmetic with the constants of Tables~\ref{tab:case} and~\ref{tab:range}, computed by \code{constants.py}. The inequalities are proved in Lean.}\label{tab:room}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+range & \multicolumn{2}{c}{coefficient of $D$} & \multicolumn{2}{c}{condition for $b$}\\
+\midrule
+$O_1$ & $0$ & $.2756$ & $.003115$ & $.003576$\\
+$O_2$ & $0$ & $.2860$ & $.002214$ & $.002281$\\
+$O_3$ & $.1824$ & $.2874$ & $.012376$ & $.012587$\\
+\midrule
+$B_0$ & $.2890$ & $.3835$ & $.000435$ & $.001363$\\
+$B_1$ & $.3024$ & $.3854$ & $.000430$ & $.001024$\\
+$B_2$ & $.3336$ & $.3873$ & $.000383$ & $.000646$\\
+$B_3$ & $.3189$ & $.3891$ & $.000368$ & $.000451$\\
+$B_4$ & $.3559$ & $.3903$ & $.012968$ & $.013771$\\
+\bottomrule
+\end{tabular}
+\end{table}
+

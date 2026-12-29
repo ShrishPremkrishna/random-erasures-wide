@@ -1,0 +1,179 @@
+\section{Coefficients of the prediction}\label{sec:test}
+For a family $a=(a_S)$ let $\nst a^2=\sum_{\abs S\ge3}\tau^{\abs S-3}a_S^2$ with $\tau=.08$. Let $\gamma_1=\kappa$, $\gamma_{j+2}=-j\gamma_j$ for odd $j$ and $\gamma_j=0$ for even $j$. As in~\cite[Section~3]{P} put $H_S=\gamma_{\abs S}\prod_{i\in S}v_i$. We prove Proposition~\ref{prop:two} and
+\begin{proposition}\label{prop:star}
+If $b\le.18$, then in both cases
+\begin{equation}\label{eq:star}
+ \nst{Q-H}\le.68\,\sqrt b+2\sqrt{3.6\,(D+.034\,b)} .
+\end{equation}
+\end{proposition}
+The first paper has such a bound for $g$ on each cube of the revealed bits. Here the test is on the joint law of $Y=(Y_i)$, where a second random set can be withheld.
+
+\subsection*{A majorant of the absolute value}
+Let
+\[
+\psi(2x)=\frac{x^2}\pi\cdot\frac{\sin x+(\pi-x)\cos x}{\sin^2x}\quad(0<x<\pi),\qquad\psi(0)=1,\qquad\psi(u)=0\quad(u\ge2\pi).
+\]
+
+\begin{lemma}\label{lem:major}
+We have $0\le \psi \le1$ and $1-\psi(u)\le u^2/24$ for $u\ge0$. For $w>0$ and $z\in\R$
+\[
+ \abs z\le M_w(z)=K\int_0^\infty\frac{1-\psi(wt)\cos(tz)}{t^2}\,dt .
+\]
+\end{lemma}
+\begin{proof}
+For $0<x\le\frac\pi2$ Taylor's formula for sine and cosine gives
+\begin{equation}\label{eq:kk}
+ 1-\frac{x^2}6\le\psi(2x)\le1-\frac{x^2}{12},\qquad0\le\psi(2(\pi-x))\le1.05\,x-\frac{x^2}2+\frac{x^3}{10}\le1,
+\end{equation}
+and $\psi(2(\pi-x))\ge1-\frac{(\pi-x)^2}6$. For $u\ge2\pi$ we have $\frac{u^2}{24}\ge\frac{\pi^2}6>1$. This proves the first claim. For the second we may take $w=2\pi$ and $z>0$ by scaling and symmetry. Let
+\[
+ S(z)=\int_0^1\frac{2(1-s)\sin(2\pi sz)}{\sin(\pi s)}\,ds .
+\]
+Since $\frac{\psi(2\pi s)}{s^2}=-\pi\frac{d}{ds}\frac{1-s}{\sin(\pi s)}$ for $0<s<1$, one integration by parts gives
+\[
+ \int_0^\infty\frac{1-\psi(2\pi s)\cos(2\pi sz)}{s^2}\,ds=\pi^2zS(z)+1+\cos(2\pi z) .
+\]
+So we need $z\le zS(z)+(1+\cos2\pi z)/\pi^2$. Expand $1/\sin(\pi s)$ in sines of odd multiples of $\pi s$. By the lemma of Riemann and Lebesgue $S(z)=\sum_l\sgn(l)\,J(z-l)$, where $l$ runs over the half-integers $\pm\frac12,\pm\frac32,\dots$ and $J(z)=(\frac{\sin\pi z}{\pi z})^2$, and $\sum_lJ(z-l)=1$. Therefore
+\begin{align*}
+ 1-S(z)&=2\sum_{l<0}J(z-l)=\frac{2\cos^2\pi z}{\pi^2}\sum_{r\ge0}\frac1{(z+r+\frac12)^2}\\
+ &\le\frac{2\cos^2\pi z}{\pi^2}\sum_{r\ge0}\frac1{(z+r)(z+r+1)}=\frac{1+\cos2\pi z}{\pi^2z} .\qedhere
+\end{align*}
+\end{proof}
+
+\subsection*{The test}
+Put $w=\sqrt b$, $x_i=tv_i/d$, $\phi_i=1-p(1-\cos x_i)$ and $\mu(t)=\sum_i(1-\phi_i)$. Then $\phi_i\ge.9$ and $\phi=\prod_i\phi_i\le e^{-\mu}$.
+
+\begin{lemma}\label{lem:test}
+Let $a=(a_S)$ satisfy $\sum_Sa_S^2\le1$, let
+\[
+ \Lambda(a)=K\int_0^\infty\psi(wt)\sum_Sa_S\,\E\bigl[Y_S\sin(tT)\bigr]\frac{dt}t,\qquad
+ \J_a(t)=\sum_Sa_S^2\Bigl(\frac54\Bigr)^{\abs S}\prod_{i\notin S}\Bigl(1-\frac{1-\phi_i(t)}5\Bigr),
+\]
+and let $J\ge\frac1\pi\int_0^\infty\psi(wt)\J_a(t)\,dt$ and $E_0\ge\E M_w(T)-\E\abs T+A$. Then
+\[
+ \sum_Sa_SQ_S-\Lambda(a)\le2\sqrt{(J+\tfrac14)E_0} .
+\]
+\end{lemma}
+\begin{proof}
+Let $P=\sum_Sa_SY_S$, so $\E P^2\le1$, and let $\vartheta>0$. We claim
+\begin{equation}\label{eq:lower}
+ \vartheta\,\E g_IP\le\E\abs{T+\vartheta P}-\E\abs T+A+\frac{\vartheta^2}4 .
+\end{equation}
+Put $\omega=1-g_I\sgn T\in[0,2]$ for $T\ne0$. If $\abs T\le2$, then $\vartheta g_IP\le\abs{T+\vartheta P}-g_IT$ and $g_IT=\abs T-\omega\abs T$. If $\abs T>2$, then $\abs{T+\vartheta P}\ge\abs T+\vartheta P\sgn T$, hence
+\[
+ \vartheta g_IP-\abs{T+\vartheta P}+\abs T-2\omega\le\omega(\vartheta\abs P-2)_+\le2(\vartheta\abs P-2)_+\le\frac{\vartheta^2P^2}4 .
+\]
+Take means. For the other direction withhold a random set $Z$ as in Section~\ref{sec:perturb}, now for the variables $Y_i$. With $P_Z=\sum_{S\cap Z=\emptyset}(\frac54)^{\abs S}a_SY_S$, Jensen's inequality, Lemma~\ref{lem:major} and the expansion of the cosine to first order
+\[
+ \E\abs{T+\vartheta P}\le\E_Z\E M_w(T+\vartheta P_Z)\le\E M_w(T)+\vartheta\,\Lambda(a)+\vartheta^2J .
+\]
+Here the bits in $Z$ give the factor $\prod_{i\in Z}\phi_i$, and the $Y_S$ are orthonormal. Insert this in~\eqref{eq:lower} and choose the best $\vartheta$. If $E_0=0$, let $\vartheta\to0$.
+\end{proof}
+
+\subsection*{Curvature}
+\begin{lemma}\label{lem:convex}
+For $0\le u=t\sqrt b\le2\pi$ we have $b\,\mu(t)\ge1-\cos u$.
+\end{lemma}
+\begin{proof}
+By Euler's product $F(z)=(1-\cos\sqrt z)/z=\frac12\prod_{r\ge1}(1-\frac z{4\pi^2r^2})^2$. On $[0,4\pi^2]$ all these squares are nonnegative, decreasing and convex, so $F$ is. Extended by zero to $[4\pi^2,\infty)$ it is a convex decreasing lower bound of $(1-\cos\sqrt z)/z$. Now $\mu(t)=t^2\sum_iv_i^2(1-\cos x_i)/x_i^2\ge t^2F(\sum_iv_i^2x_i^2)$ by Jensen's inequality, and $\sum_iv_i^2x_i^2=bt^2=u^2$.
+\end{proof}
+
+Because $1\le(1-\frac{2p}5)^{-1}(1-\frac{1-\phi_i}5)$, the product in $\J_a$ may be extended to all $i$. So
+\begin{equation}\label{eq:curv}
+ \J_a(t)\le e^{-\mu/5}\sum_Sa_S^2\Bigl(\frac5{4(1-2p/5)}\Bigr)^{\abs S},\qquad\int_0^\infty\psi(wt)e^{-\mu/5}dt\le I(b),
+\end{equation}
+where
+\[
+ I(b)=\frac1{\sqrt b}\int_0^{2\pi}\psi(u)\,e^{-(1-\cos u)/(5b)}\,du .
+\]
+
+\begin{lemma}\label{lem:I}
+$I(b)\le4.79$ for $0<b\le1$, and $I(b)\le3.75$ for $1\le b\le2$.
+\end{lemma}
+\begin{proof}
+Let $b\le\frac1{11}$ and $u=2x$. Reflect the half $x\ge\frac\pi2$. By~\eqref{eq:kk} $\psi(2x)+\psi(2(\pi-x))\le1+1.05x$, and it is at most $1.602$. Moreover $1-\cos2x$ is at least $1.625x^2$ for $x\le.75$, at least $.92$ for $.75\le x\le1$ and at least $1.4$ for $1\le x\le\frac\pi2$. Hence
+\[
+ I(b)\le\sqrt{\frac\pi{.325}}+\frac{2.1}{.65}\sqrt b+\frac{3.204}{\sqrt b}\Bigl(\frac14e^{-.184/b}+\Bigl(\frac\pi2-1\Bigr)e^{-.28/b}\Bigr)\le4.72 ,
+\]
+since the right side increases with $b\le\frac1{11}$.
+
+Let $\frac1{11}\le b\le2$ and $a=\frac1{5b}$, so $a\in[.1,2.2]$. Since $1-\cos u=2\sin^2\frac u2$, the Taylor polynomial of degree ten of $e^{-x}$, which is an upper bound for $x\ge0$, gives
+\[
+ \sqrt b\,I(b)\le q(a)=\sum_{j=0}^{10}\frac{(-2a)^j}{j!}I_j,\qquad I_j=\int_0^{2\pi}\psi(u)\sin^{2j}\frac u2\,du .
+\]
+By~\eqref{eq:kk} $I_0\le4.53$. For $j\ge1$ put $n=2j-1$. Because
+\[
+\psi(2x)\sin^{2j}x=\frac1\pi\Bigl(x^2\sin^nx+\frac{x^2(\pi-x)(\sin^nx)'}n\Bigr),
+\]
+an integration by parts and the symmetry $x\mapsto\pi-x$ give
+\[
+ I_j=\frac2{n\pi}\bigl((n+3)D_n-\pi^2A_n\bigr),\qquad A_n=\int_0^\pi\sin^nx\,dx,\quad D_n=\int_0^\pi x^2\sin^nx\,dx ,
+\]
+\[
+ A_1=2,\quad D_1=\pi^2-4,\qquad A_n=\frac{n-1}nA_{n-2},\quad D_n=\frac{n-1}nD_{n-2}-\frac2{n^2}A_n .
+\]
+With $\frac1{\sqrt b}=\sqrt{5a}\le\frac{5a+r^2}{2r}$ it suffices that $q(a)(5a+r^2)\le2r\cdot4.79$ or $\le2r\cdot3.75$. This holds with $r=1.885$ for $.2\le a\le1.9$, with $r=3.083$ for $1.9\le a\le2.2$, and with $r=.867$ and $3.75$ for $.1\le a\le.2$. In each case the difference is a polynomial of degree eleven in $a$ with rational coefficients, after rounding $I_j$ up for even and down for odd $j$, and all its Bernstein coefficients on the interval are positive.
+\end{proof}
+
+\subsection*{The mean}
+We use $\psi\ge0$, Lemma~\ref{lem:char} and $1-\frac{bt^2}{24}\le\psi(wt)\le1$, the lower bound for $\psi$ with the term $a_4t^4$ and the upper bound with $a_6t^6$. By~\eqref{eq:absint}
+\[
+ \E M_w(T)-\kappa=K\int_0^\infty\frac{(1-\psi(wt))N-\psi(wt)(\phi-N)}{t^2}\,dt\le\kappa b\Bigl(\frac1{24}-a_4+3a_6+\frac{a_4b}8\Bigr).
+\]
+With $\kappa(a_4-3a_6)\ge c$ we may take in Lemma~\ref{lem:test}
+\begin{equation}\label{eq:E0}
+ E_0=D+e\,b\qquad\text{for every }e\ge\frac\kappa{24}(1+3a_4b) .
+\end{equation}
+For $b\le.18$ this allows $e=.034$, and in the ranges $B_0,\dots,B_4$ the numbers $e_2$ of Table~\ref{tab:range}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:two}]
+Let $a_S=0$ unless $\abs S=2$. Then $\Lambda(a)=0$, since $T$ and $Y$ change their sign together. By~\eqref{eq:curv} with $1-\frac{2p}5\ge.992$ we may take $J=\frac1\pi(\frac{5}{3.968})^2I(b)$. The supremum over $a$ gives $\sum_{\abs S=2}Q_S^2\le4(J+\frac14)E_0\le(2.0218\,I(b)+1)E_0$. By Lemma~\ref{lem:I} the factor is at most $8.6$ for $b\ge1$ and at most $10.7$ for $b\le1$. Table~\ref{tab:range} has larger numbers $z_2$ in $B_1$ and $B_2$.
+\end{proof}
+
+\subsection*{The derivative}
+\begin{proof}[Proof of Proposition~\ref{prop:star}]
+Let $a_S=0$ for $\abs S\le2$ and $\sum_S\tau^{-(\abs S-3)}a_S^2\le1$. By duality $\nst{Q-H}$ is the supremum of $\sum_Sa_S(Q_S-H_S)$ over these $a$. As $\frac5{4\cdot.98}<\tau^{-1}$, in~\eqref{eq:curv} the sum is at most $(\frac5{3.92})^3\le2.0752$, so $J=3.17$ is allowed by Lemma~\ref{lem:I}. With~\eqref{eq:E0} Lemma~\ref{lem:test} gives
+\[
+ \sum_Sa_SQ_S-\Lambda(a)\le2\sqrt{3.42\,(D+.034\,b)} .
+\]
+It remains to prove $\Lambda(a)-\sum_Sa_SH_S\le.678\sqrt b$.
+
+Let $\sinc x=\frac{\sin x}x$ and $a_i(t)=\sinc(x_i)/\phi_i$, and let $A_S=\prod_{i\in S}a_i(t)$. For odd $j=\abs S$, as $\E Y_ie^{\ii tv_iY_i}=\ii tv_i\sinc x_i$,
+\[
+ \E Y_S\sin(tT)=(-1)^{(j-1)/2}\,t^j\prod_{i\in S}v_i\;\phi(t)A_S(t),\qquad H_S=(-1)^{(j-1)/2}K\prod_{i\in S}v_i\int_0^\infty t^{j-1}N\,dt ,
+\]
+and both are zero for even $j$. So we have to integrate the norm of the family $t^j\prod_{i\in S}v_i\,(\psi \phi A_S-N)$ against $K\,dt/t$. Write
+\[
+ \psi \phi A_S-N=N(\psi-1)A_S-N(1-A_S)+\psi(\phi-N)A_S .
+\]
+We use
+\begin{equation}\label{eq:sel}
+ \abs{a_i}\le1,\qquad(1-A_S)^2\le\frac18\sum_{i\in S}x_i^2,\qquad(tv_ia_i)^2\le2(1-\phi_i) .
+\end{equation}
+\emph{Proof of~\eqref{eq:sel}.} For $\abs x\le\pi$ we have $0\le\sinc x\le1-\frac{x^2}6+\frac{x^4}{120}\le1-\frac{x^2}{40}\le\phi_i$, and for $\abs x\ge\pi$ $\abs{\sinc x}\le\frac1\pi<\phi_i$. If all $a_i$ with $i\in S$ are nonnegative and $\sum_{i\in S}x_i^2\le8$, then $a_i\ge\sinc x_i$, and $\sinc x\ge e^{-3x^2/10}$ for $x^2\le8$ and $(1-e^{-s})^2\le\frac5{12}s$ give the second bound. If the sum is larger, it is trivial. If some $a_i$ is negative, then $1-A_S\le1+\abs{a_i}=1-a_i$. In this case $\abs{x_i}>\pi$ and $\abs{a_i}\le\frac{\abs{x_i}-\pi}{.9\abs{x_i}}$, which gives $1-a_i\le\frac{\abs{x_i}}{\sqrt8}$. The third bound is $p\sin^2x_i\le2p(1-\cos x_i)\phi_i^2$, that is $1+\cos x_i\le2\phi_i^2$, which holds for $p\le\frac14$.
+
+Now sum over all $S$ with $\abs S\ge3$. For nonnegative $w_i$ the sum of $\prod_{i\in S}w_i$ over $\abs S=j$ is at most $\frac1{j!}(\sum_iw_i)^j$, and $\sum_{\abs S=j}\prod_{i\in S}v_i^2\sum_{i\in S}v_i^2\le\frac B{(j-1)!}$. So the three norms are at most
+\[
+ \frac{bt^2}{24}\cdot\frac{t^3}{\sqrt6}e^{-.46t^2},\qquad\frac{t\sqrt b}4\,t^3e^{-.46t^2},\qquad \psi\,(\phi-N)\,\frac{(2\mu)^{3/2}}{\sqrt6}\,e^{.08\mu} .
+\]
+For the first two use $\sum_{j\ge3}\tau^{j-3}\frac{s^j}{j!}\le\frac{s^3}6e^{\tau s}$ and $\sum_{j\ge3}\tau^{j-3}\frac{s^j}{(j-1)!}\le\frac{s^3}2e^{\tau s}$ with $s=t^2$, and $N e^{.04t^2}=e^{-.46t^2}$. For the third use~\eqref{eq:sel} and $s=2\mu$.
+
+With $\sqrt b\le.42427$ the first two contribute, divided by $K\sqrt b$,
+\[
+ .007218\int_0^\infty t^4e^{-.46t^2}dt+\frac14\int_0^\infty t^3e^{-.46t^2}dt<.0335+.5908 .
+\]
+
+\emph{The third norm.} Put $\Delta=\frac{t^2}2-\mu$, so $0\le\Delta\le\frac{bt^4}{24}$, and $g_0(s)=(2s)^{3/2}e^{-.92s}$. Since $\phi\le e^{-\mu}$ and $\phi\ge N$ we have $\phi-N\le e^{-\mu}(1-e^{-\Delta})$. So the third norm, divided by $t\sqrt b=u$, is at most
+\begin{equation}\label{eq:third}
+ \frac1{\sqrt6}\,\psi(u)\,\frac{1-e^{-\Delta}}u\,g_0(\mu) .
+\end{equation}
+We use $1-e^{-x}\le xe^{-x/3}$ for $0\le x\le2$ and $1-e^{-x}\le\sqrt{x/2}$ for $x\ge0$. The function $g_0$ decreases from $\frac{75}{46}$ on, and $g_0(s)\le2.03(1+.6s)e^{-.6s}$, where the right side decreases for $s\ge0$. We bound the integral of~\eqref{eq:third} over $t$ in five parts.
+\begin{enumerate}
+\item $t\le3.5$, so $u<2$. Here $\Delta<2$ and $(2\mu)^{3/2}\le t^3e^{-3\Delta/t^2}$, so \eqref{eq:third} is at most $.00722\,t^6e^{-.428t^2}$. Indeed the exponent is at most $-.46t^2+(.92-\frac13-\frac3{t^2})\Delta$, and $\frac{.18}{24}((.92-\frac13)3.5^2-3)<.032$. The integral is below $.1963$.
+\item $t\ge3.5$, $u\le2$. By Lemma~\ref{lem:convex} $\mu\ge.35t^2$, so \eqref{eq:third} is at most $\frac{t\,g_0(.35t^2)}{\sqrt{288}}\le.03452\,t^4e^{-.322t^2}$. Its integral is below $.0639$.
+\item $2\le u\le4$. Here $1-\cos u\ge1.4$ and $\mu\ge\frac{1.4}b$, so $g_0(\mu)\le.1135\sqrt b$. The integral is below $.04634\log2<.0322$.
+\item $4\le u\le4.5$. Here $1-\cos u\ge1.2$ and $g_0(\mu)\le.25\sqrt b$. The integral is at most $.10207\log\frac98<.0121$.
+\item $4.5\le u\le2\pi$. Put $2\pi-u=\sqrt b\,s$ and $x=\frac{\sqrt b\,s}2\le.892$. Then $u=2(\pi-x)$, and~\eqref{eq:kk} gives $\psi(u)\le\frac{x(\pi-x)}{2.99}$, so $\frac{\psi(u)}u\le\frac{\sqrt b\,s}{11.96}$. Moreover $1-\cos z\ge.367z^2$ for $0\le z\le1.784$, so $\mu\ge.367s^2$. With $\sqrt b\le.42427$ \eqref{eq:third} is at most $.0294\,s\,(1+.2202s^2)\,e^{-.2202s^2}$. The integral over $s\ge0$ is $.0294/.2202<.1336$.
+\end{enumerate}
+In (iii) and (iv) we used that $g_0(h/b)/\sqrt b$ increases with $b\le.18$. The sum of all parts is below $1.0624$, and $1.0624\,K<.678$.
+\end{proof}

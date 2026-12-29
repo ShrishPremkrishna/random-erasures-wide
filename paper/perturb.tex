@@ -1,0 +1,98 @@
+\section{The perturbation lemma}\label{sec:perturb}
+Put $h_i(t)=1-\abs{\cos(tv_i)}$. We use
+\begin{equation}\label{eq:abscos}
+ 1-\abs{\cos x}\ge\frac{x^2}2-.09\,x^4\qquad(x\in\R) .
+\end{equation}
+For $\abs x\le\pi/2$ this is Taylor's formula. For $\pi/2\le x\le\sqrt{50/9}$ use $-\cos x\le x-\frac\pi2$. The function $1+\frac\pi2-x-\frac{x^2}2+.09x^4$ has second derivative at least $1.5$ there, the value $\frac\pi2-1.56$ and the derivative $-.12$ at $x=2$, so it is positive. For larger $x$ the right side of~\eqref{eq:abscos} is not positive. Consequently
+\begin{equation}\label{eq:damp}
+ \sum_ih_i(t)\ge\frac{t^2}2-.09\,Bt^4\ge.2399\,t^2\qquad\text{for }0\le t\le L,\text{ that is }Bt^2\le2.89 .
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:perturb}]
+Let $Z\subseteq[n]$ be a random set, independent of $X$, that contains each coordinate independently with probability $\frac15$. Put
+\[
+ P_Z=\sum_{S\cap Z=\emptyset}\Bigl(\frac54\Bigr)^{\abs S}\widehat P_SX_S,\qquad\text{so that}\quad\E_ZP_Z=P .
+\]
+By Jensen's inequality $\E\abs{kU+P}\le\E\abs{kU+P_Z}=k\,K\int_0^\infty(1-\mathcal C(t))\,dt/t^2$ with $\mathcal C(t)=\E\cos\bigl(tU+\frac tkP_Z\bigr)$.
+
+\emph{Low frequencies, $t\le L$.} Fix $Z$. The bits in $Z$ do not occur in $P_Z$. Averaging them in the exponential gives the factor $\prod_{i\in Z}\cos(tv_i)$. In the mean over the other bits we expand to first order in $P_Z$, with an error at most $\frac{t^2}{2k^2}P_Z^2$. In the zeroth and first order terms we put the average over $Z$ back. Hence
+\begin{equation}\label{eq:low}
+ \mathcal C(t)\ge\Pi(t)-\frac tk\,\E P\sin(tU)-\frac{t^2}{2k^2}\J(t),\qquad
+ \J(t)=\sum_S\widehat P_S^{\,2}\Bigl(\frac54\Bigr)^{\abs S}\prod_{i\notin S}\Bigl(1-\frac{h_i(t)}5\Bigr),
+\end{equation}
+because $\E_Z\one_{S\cap Z=\emptyset}(\frac54)^{2\abs S}\prod_{i\in Z}(1-h_i)=(\frac54)^{2\abs S}(\frac45)^{\abs S}\prod_{i\notin S}(1-\frac{h_i}5)$.
+
+\emph{High frequencies, $t\ge L$.} The same average without an expansion gives
+\begin{equation}\label{eq:high}
+ \mathcal C(t)\ge-\prod_i\Bigl(1-\frac{h_i(t)}5\Bigr)\ge-\phi(2dt) .
+\end{equation}
+Indeed the $i$th factor of $\phi(2dt)$ is $1-p(1-\cos(2tv_i))=1-2p\sin^2(tv_i)$, and $2p\sin^2x\le4p(1-\abs{\cos x})\le\frac15(1-\abs{\cos x})$ as $p\le\frac1{20}$.
+
+Integrate, with $K\int_L^\infty\phi(2dt)\,dt/t^2=2dK\int_{2dL}^\infty\phi(t)\,dt/t^2$. This gives
+\[
+ \E\abs{kU+P}\le kK\int_0^L\frac{1-\Pi}{t^2}\,dt+\E Ps_L(U)+\frac1{\pi k}\int_0^L\J\,dt+\frac{kK}L+2dk\,K\int_{2dL}^\infty\frac\phi{t^2}\,dt .
+\]
+Now substitute $P=W+R(U)-kU$ in the second term. Since $\E U\sin(tU)=-\Pi'(t)$, the terms with $\Pi$ and $\frac{kK}L$ add up to
+\[
+ kK\Bigl[\int_0^L\Bigl(\frac{1-\Pi(t)}{t^2}+\frac{\Pi'(t)}t\Bigr)dt+\frac1L\Bigr]=kK\Bigl[-\frac{1-\Pi(L)}L+\frac1L\Bigr]=\frac{kK\,\Pi(L)}L .
+\]
+Together with the hypothesis on $\E\abs W$ and $\E P^2\le\norm{P_2}^2+\np P^2$ this is~\eqref{eq:perturb}, provided that
+\begin{equation}\label{eq:J}
+ \frac1\pi\int_0^L\J(t)\,dt\le J_2\norm{P_2}^2+J_3\np P^2 .
+\end{equation}
+
+\emph{The numbers $J_2$, $J_3$.} In the mean zero case let $j=2$ for $\abs S=2$ and $j=3$ for the other $S$. In the odd case let $j=3$ for all $S$. Let $S'\subseteq S$ have $\min(j,\abs S)$ elements. As $\frac54(1-\frac{h_i}5)\ge1$, we may extend the product in~\eqref{eq:low} to all $i\notin S'$ and pay a factor $\frac54$ for each new index. So the coefficient of $\widehat P_S^{\,2}$ is at most
+\[
+ \Bigl(\frac54\Bigr)^j\Bigl(\frac{25}{16}\Bigr)^{(\abs S-j)_+}\exp\Bigl(-\frac15\sum_{i\notin S'}h_i(t)\Bigr) .
+\]
+Let $r'=\sum_{i\in S'}v_i^2$. By~\eqref{eq:abscos} and $\sum_{i\in S'}v_i^4\ge r'^2/j$ the exponent is at most
+\begin{equation}\label{eq:expo}
+ -.1\,(1-r')\,t^2+.018\Bigl(B-\frac{r'^2}j\Bigr)t^4 .
+\end{equation}
+Let $B\le B_0$ and $r'\le r$, and choose $H\le T_0$ from Table~\ref{tab:J}. Put $a=\frac{1-r}{10}$, $h=.018\max(0,B_0-\frac{r^2}j)$ and $c_0=.1-.018B_0T_0^2$. In all rows $.036\,rH^2\le.1\,j$ and $hH^4\le1.6$.
+
+For $t\le H$ the bound~\eqref{eq:expo} increases with $r'$ on $[0,r]$, and $e^x\le1+x+x^2$ on $[0,1.6]$, so the exponential is at most $e^{-at^2}(1+ht^4+h^2t^8)$. For $t\ge H$ complete the square: $.1\,r't^2-.018\,r'^2t^4/j\le\frac{5j}{36}$. With $Bt^2\le2.89$ the exponential is at most $e^{5j/36}e^{-c_0t^2}$ for $t\le T_0$ and $e^{5j/36}e^{-.04798t^2}$ for all $t\le L$. Hence~\eqref{eq:J} holds with every number that is at least
+\begin{equation}\label{eq:Jj}
+ \frac1\pi\Bigl(\frac54\Bigr)^j\Bigl[\int_0^H(1+ht^4+h^2t^8)e^{-at^2}dt+e^{5j/36}\Bigl(\one_{H<T_0}\frac{e^{-c_0H^2}}{2c_0H}+\frac{e^{-.04798T_0^2}}{.09596\,T_0}\Bigr)\Bigr] .
+\end{equation}
+The integral is elementary up to one Gaussian tail $\int_H^\infty e^{-at^2}dt$, which we omit in the subtraction. Table~\ref{tab:J} gives the values. Here $r'\le j\max_iv_i^2\le jmp$, or $r'\le\sqrt{jB_0}$, and $B_0\ge p_0b_1$ for the right end $b_1$ of the range.
+\end{proof}
+
+\begin{table}[ht]
+\caption{The bound~\eqref{eq:Jj}, computed with $0$ in place of the one tail $\int_H^\infty e^{-at^2}dt$ that is not elementary, by \code{constants.py}. Lean proves that the numbers in the last column suffice.}\label{tab:J}
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+range & $j$ & $B_0$ & $r$ & $H$ & $T_0$ & \eqref{eq:Jj} & used\\
+\midrule
+$O_1$ & $3$ & $.09$ & $.27$ & $5.5$ & $5.5$ & $2.744$ & $J_3=2.8$\\
+$O_2$ & $3$ & $.02$ & $.245$ & $5.5$ & $8.5$ & $2.165$ & $J_3=2.2$\\
+$O_3$ & $3$ & $.009$ & $.18$ & $6$ & $10$ & $1.979$ & $J_3=2.1$\\
+$B_0,B_1$ & $2$ & $.04$ & $.08$ & $7$ & $7$ & $1.656$ & $J_2=1.68$\\
+$B_0,B_1$ & $3$ & $.04$ & $.12$ & $7$ & $7$ & $2.135$ & $J_3=2.19$\\
+$B_2$ & $2$ & $.02$ & $.08$ & $8$ & $10$ & $1.517$ & $J_2=1.53$\\
+$B_2$ & $3$ & $.02$ & $.12$ & $8$ & $10$ & $1.940$ & $J_3=1.97$\\
+$B_3$ & $2$ & $.01$ & $.08$ & $8$ & $10$ & $1.479$ & $J_2=1.49$\\
+$B_3$ & $3$ & $.01$ & $.12$ & $8$ & $10$ & $1.887$ & $J_3=1.91$\\
+$B_4$ & $2$ & $.0036$ & $.08$ & $8$ & $10$ & $1.461$ & $J_2=1.47$\\
+$B_4$ & $3$ & $.0036$ & $.12$ & $8$ & $10$ & $1.868$ & $J_3=1.88$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[boundary term and tail]\label{lem:tail}
+In each range, for $0<k\le k_0$,
+\begin{equation}\label{eq:tail}
+ \beta_k\le\theta\,(\delta-c\,b)+t_b\,b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:damp} $\abs{\Pi(L)}\le e^{-.2399L^2}\le e^{-.6097/B}$, of which we use the last bound. Let $z=2dL=3.4/\sqrt b$. By~\eqref{eq:delta} and Lemma~\ref{lem:char}
+\[
+ K\int_z^\infty\frac\phi{t^2}=K\int_z^\infty\frac N{t^2}+\delta-K\int_0^z\frac{\phi-N}{t^2}\le K\int_z^\infty\frac N{t^2}+\delta-c\,b+K\,a_4b\int_z^\infty t^2N .
+\]
+In the last step we extended the integral of $bN(a_4t^2-a_6t^4)$ to infinity, used Lemma~\ref{lem:sparse} and dropped a negative term. With $\int_z^\infty N/t^2\le N(z)z^{-3}$ and $\int_z^\infty t^2N\le N(z)(z+z^{-1})$ and $2dk\le\theta$ we obtain~\eqref{eq:tail} if
+\[
+ \frac{Kk_0\sqrt B}{1.7}\,e^{-.6097/B}+\theta K\,e^{-5.78/b}\Bigl(\frac{b^{3/2}}{3.4^3}+a_4b\Bigl(z+\frac1z\Bigr)\Bigr)\le t_b\,b .
+\]
+Both terms on the left, divided by $b$, increase with $b$ and $p$ in our ranges. At the right ends with $p=p_0$ the quotient is below $.00137$ in $O_1$, $.0012$ in $B_0$, $.0005$ in $B_1$, $.00008$ in $B_2$, and below $10^{-6}$ in the other ranges.
+\end{proof}

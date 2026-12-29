@@ -1,0 +1,130 @@
+\section{The first order term}\label{sec:signed}
+In this section we prove Proposition~\ref{prop:signed}. Since $\E s_L(U)=0$, we have $\E Ws_L(U)=\frac1d\E g_Is_L(U)$. Write $V=dT=\sum_{i\in I}v_iX_i$ and $\Pi_{I^c}(t)=\prod_{i\notin I}\cos(tv_i)$. Averaging the hidden bits gives
+\begin{equation}\label{eq:hidden}
+ \E Ws_L(U)=\frac Kd\int_0^L\E\,g_I\sin(tV)\,\Pi_{I^c}(t)\,\frac{dt}t .
+\end{equation}
+Let $\mu=\max_iv_i$ and $t_0=\frac{3}{2\mu}$. Then $t_0\ge5$ in the odd and $t_0\ge7.5$ in the mean zero case by~\eqref{eq:m}, and $t_0\le L$ since $B\le\mu^2$. Moreover $B\ge\mu^4=(\frac32)^4t_0^{-4}$.
+
+\subsection*{Frequencies above $t_0$}
+For a fixed $t$ the mean of $\abs{\Pi_{I^c}}$ over the masks is $\prod_i(1-\pb h_i)\le e^{-\pb\sum_ih_i}$. So by~\eqref{eq:damp} the part of~\eqref{eq:hidden} on $[t_0,L]$ is at most
+\begin{equation}\label{eq:hf}
+ K\,b\int_{t_0}^L\exp\Bigl(-.95\Bigl(\frac{t^2}2-.09Bt^4\Bigr)\Bigr)\frac{d}{B\,t}\,dt\le h_b\,b,\qquad h_b=\begin{cases}.001&O_1,\\.00011&O_2,O_3,\\.00005&B_0,\dots,B_4 .\end{cases}
+\end{equation}
+To see this use $\frac1B\le(\frac23t)^4$ and $d\le\sqrt{p_0}$. On $[t_0,L]$ the exponential is at most $e^{-.2279t^2}$. On $[t_0,H]$ it is at most $e^{-at^2}$ with $a=.95(.5-.09B_0H^2)$ if $B\le B_0$. With $\int_\tau^\infty t^3e^{-at^2}dt=(a\tau^2+1)e^{-a\tau^2}/(2a^2)$ we take $(B_0,H)=(.02,7)$ in $O_2,O_3$ and $H=t_0$ in the mean zero case. In $O_1$ we take $(B_0,H)=(.045,6)$ if $B\le.045$, and if $B\ge.045$ we use $\frac1B\le\frac1{.045}$ and $\frac1t\le\frac t{25}$.
+
+\subsection*{The sign in place of the prediction}
+For each mask $\Pi_{I^c}$ decreases on $[0,t_0]$ and is not negative there. We claim
+\begin{equation}\label{eq:Alow}
+ \frac Kd\int_0^{t_0}\Pi_{I^c}(t)\frac{\sin(t\abs V)}t\,dt\ge.6\min(\abs T,2) .
+\end{equation}
+Let $\Si(x)=\int_0^x\frac{\sin z}z\,dz$. For $x\ge0$ we have $\Si(x)\ge.9\min(x,\frac54)$: up to $\frac54$ use $\Si(x)\ge x-\frac{x^3}{18}$, up to $\pi$ monotonicity, and beyond $\pi$ the smallest value $\Si(2\pi)>1.4$. Let $w=\min(\abs V,2d)\le\frac12$. Then $\Si(t\abs V)\ge.9\,w\min(t,\frac52)$, and by parts with $-\Pi_{I^c}'\ge0$ and $\Pi_{I^c}(t_0)\ge0$ the integral in~\eqref{eq:Alow} is at least $.9\,w\int_0^{5/2}\Pi_{I^c}\,dt$. On $[0,\frac52]$ all $tv_i\le\frac34$, where $\cos x\ge e^{-x^2/2}(1-.16x^4)$, so $\Pi_{I^c}\ge\Pi\ge N(t)(1-.16Bt^4)$ and the integral of $\Pi_{I^c}$ is at least $1.1$. As $.9\cdot1.1K>.63$, this proves~\eqref{eq:Alow}.
+
+Since $g_I=\sgn V-(1-g_I\sgn V)\sgn V$ for $V\ne0$, \eqref{eq:Alow} gives
+\begin{equation}\label{eq:repl}
+ \frac Kd\int_0^{t_0}\E g_I\sin(tV)\Pi_{I^c}\,\frac{dt}t\le\frac Kd\int_0^{t_0}\E\sin(t\abs V)\Pi_{I^c}\,\frac{dt}t-.6A .
+\end{equation}
+
+\subsection*{Adding one coordinate}
+Fix $t\in[0,t_0]$ and put $C_i=\cos(tv_i)$, $P_i=\pb+pC_i$, $R_i=p+\pb C_i$. All are positive, and
+\[
+ \pb C_i\ge.95\cos1.5>p .
+\]
+For $\gamma\ge0$ and $z\in\R$ an elementary computation in the cases $\abs z\le\gamma$ and $\abs z\ge\gamma$ gives
+\begin{equation}\label{eq:sine}
+ \tfrac12\bigl(\sin(t\abs{z+\gamma})+\sin(t\abs{z-\gamma})\bigr)=\cos(t\gamma)\sin(t\abs z)+\sin\bigl(t\,(\gamma-\abs z)_+\bigr) .
+\end{equation}
+
+\begin{lemma}\label{lem:eight}
+Let $T_i=T-v_iY_i$ and $\chi_i=\E(\frac{v_i}d-\abs{T_i})_+$. For $0\le t\le t_0$
+\begin{equation}\label{eq:eight}
+ \E\sin(t\abs V)\Pi_{I^c}(t)\le\Bigl(\prod_i\frac{C_i}{P_i}\Bigr)\E\sin(t\abs V)+p\,\pb\,d\,t\sum_i\frac{1-C_i}{P_i}\Bigl(\prod_{j\ne i}R_j\Bigr)\chi_i ,
+\end{equation}
+and $\E\sin(t\abs V)\ge0$.
+\end{lemma}
+\begin{proof}
+Let $\Lambda_i$ be the operator on functions of $z\in\R$ that averages the shifts by $v_i$ and $-v_i$. Put $\mathcal A_i=\pb C_i+p\Lambda_i$, $\mathcal B_i=\pb+p\Lambda_i$ and $F(z)=\sin(t\abs z)$. These operators commute. At $z=0$
+\[
+ \Bigl(\prod_i\mathcal A_iF\Bigr)(0)=\E\sin(t\abs V)\Pi_{I^c}(t),\qquad\Bigl(\prod_i\mathcal B_iF\Bigr)(0)=\E\sin(t\abs V) .
+\]
+By~\eqref{eq:sine} $\Lambda_iF=C_iF+f_i$ with $f_i(z)=\sin(t(v_i-\abs z)_+)$. Hence $\mathcal B_iF=P_iF+pf_i$, and
+\[
+ \Bigl(\mathcal A_i-\frac{C_i}{P_i}\mathcal B_i\Bigr)F=p\Bigl(1-\frac{C_i}{P_i}\Bigr)f_i=p\,\pb\,\frac{1-C_i}{P_i}\,f_i .
+\]
+We have $0\le f_i(z)\le t(v_i-\abs z)_+$, because $tv_i\le\frac32$. The identity for $\mathcal B_iF$ gives $\E\sin(t\abs V)\ge0$ by induction over the coordinates. Telescoping the product gives
+\[
+ \prod_i\mathcal A_iF-\prod_i\frac{C_i}{P_i}\mathcal B_iF\le p\,\pb\,t\sum_i\frac{1-C_i}{P_i}\Bigl(\prod_{j<i}\mathcal A_j\prod_{j>i}\frac{C_j}{P_j}\mathcal B_j\Bigr)(v_i-\abs\cdot)_+ .
+\]
+Now $\mathcal A_j/R_j$ is the mean over a shift by $\pm v_j$ that takes place with probability $p/R_j\in[p,\frac12]$, since $2p\le R_j\le1$, and $\mathcal B_j$ is the same with probability $p$. Also $C_j/P_j\le R_j$, since $P_jR_j-C_j=p\pb(1-C_j)^2$. It remains to see that the mean of the tent $(v_i-\abs\cdot)_+$ at zero decreases if the shift probabilities $w_j\in[p,\frac12]$ increase. This follows from $(\gamma-\abs z)_+=\frac12(\abs{z+\gamma}+\abs{z-\gamma})-\abs z$ and~\eqref{eq:absint}: the mean is
+\[
+ K\int_0^\infty\frac{1-\cos(v_iu)}{u^2}\prod_{j\ne i}\bigl(1-w_j(1-\cos(v_ju))\bigr)\,du ,
+\]
+where all factors are in $[0,1]$. For $w_j=p$ it is $d\chi_i$.
+\end{proof}
+
+\subsection*{The price of the tents}
+With $\gamma=v_i/d$ the same formula reads
+\[
+ \chi_i=K\int_0^\infty\frac{1-\cos(\gamma u)}{1-p(1-\cos(\gamma u))}\,\frac{\phi(u)}{u^2}\,du .
+\]
+For all real $z$
+\begin{equation}\label{eq:tentpoly}
+ \frac{1-\cos z}{1-p(1-\cos z)}\le\frac{z^2}2-\frac{z^4}{36}+\frac{z^6}{720},
+\end{equation}
+and the left side is at most $\frac{20}9$. Split $\phi=N+(\phi-N)$. By~\eqref{eq:absint} and~\eqref{eq:delta}
+\[
+ \chi_i\le\frac\kappa2\gamma^2\Bigl(1-\frac{\gamma^2}{18}+\frac{\gamma^4}{120}\Bigr)+\frac{20}9\,\delta .
+\]
+Moreover $R_j\le e^{-\pb t^2v_j^2/2}$, by $\log(1-s)\le-s-\frac{s^2}2$ for $s=\pb(1-C_j)$ and $1-\cos x\ge\frac{x^2}2-\frac{x^4}{24}$, and $\frac{1-C_i}{P_i}\le\frac{t^2v_i^2}2$ by~\eqref{eq:tentpoly}. The integral of the last term in~\eqref{eq:eight} against $\frac K{dt}\,dt$ is therefore at most
+\begin{equation}\label{eq:tents}
+ p\,\pb\sum_i\frac{v_i^2}2\cdot\frac\kappa{(\pb(1-v_i^2))^{3/2}}\,\chi_i\le c_B\,B+c_\delta\,\delta,\qquad(c_B,c_\delta)=\begin{cases}(.175,\,.053)&\text{odd},\\(.172,\,.02)&\text{mean zero}.\end{cases}
+\end{equation}
+Indeed the coefficients of $v_i^4$ and of $v_i^2\delta$ are
+\[
+ \frac{K\,\pb}{4(\pb(1-v_i^2))^{3/2}}\Bigl(1-\frac{\gamma^2}{18}+\frac{\gamma^4}{120}\Bigr),\qquad\frac{10}9\cdot\frac{\kappa\,p\,\pb}{(\pb(1-v_i^2))^{3/2}},\qquad v_i^2=p\gamma^2,\ \gamma^2\le m .
+\]
+In the odd case they are at most $.1744$ and $.0524$. In the mean zero case the parenthesis is at most $1$ and $1-v_i^2\ge.96$, which gives $.1710$ and $.0191$.
+
+\subsection*{The saving in the main term}
+By $\log\cos x\le-\frac{x^2}2-\frac{x^4}{12}$ for $\abs x<\frac\pi2$ and~\eqref{eq:poly} for $P_i$
+\[
+ \prod_i\frac{C_i}{P_i}\le e^{-\pb t^2/2}e^{-Bt^4/12} .
+\]
+Since $\E\sin(t\abs V)\ge0$, the first term of~\eqref{eq:eight} contributes at most
+\begin{equation}\label{eq:mainterm}
+ \frac Kd\int_0^{t_0}e^{-\pb t^2/2}\,\E\sin(t\abs V)\,\frac{dt}t-\frac Kd\int_0^4e^{-\pb t^2/2}\bigl(1-e^{-Bt^4/12}\bigr)\E\sin(t\abs V)\,\frac{dt}t .
+\end{equation}
+By $\int_0^\infty e^{-\pb t^2/2}\sin(t\abs V)\frac{dt}t=\frac\pi2\cdot\frac{\kappa d}{\sqrt{1-p}}\eta(\abs T)$ the first integral, extended to infinity, is $\frac\kappa{\sqrt{1-p}}\E\eta(\abs T)$, for which we have Lemma~\ref{lem:smoothT}. Because $\abs{\E\sin(t\abs V)}\le dt$, the extension costs at most
+\[
+ K\int_{t_0}^\infty e^{-\pb t^2/2}dt\le K\Bigl(\frac23t_0\Bigr)^4B\cdot\frac{e^{-.475t_0^2}}{.95\,t_0}\le.00004\,b .
+\]
+For the second integral in~\eqref{eq:mainterm} use $\sin x\ge x-\frac{x^3}6$ and $(\E\abs T^3)^2\le\E T^2\,\E T^4\le3+b$. Let $M^2\ge3+b$ and $y\ge Y$. As $\E\abs T\ge y$,
+\[
+ e^{pt^2/2}\,\frac{\E\sin(t\abs V)}{dt}\ge\Bigl(1+\frac{pt^2}2\Bigr)\Bigl(Y-\frac{pt^2M}6\Bigr)\ge Y-\gamma_2t^2-\gamma_4t^4,\qquad\gamma_2\ge p\Bigl(\frac M6-\frac Y2\Bigr),
+\]
+with $\gamma_2\ge0$ and $\gamma_4\ge p^2M/12$. With $1-e^{-x}\ge x-\frac{x^2}2$, which is positive here since $\frac{Bt^4}{12}\le1.92$ for $t\le4$, and~\eqref{eq:absint} the saving is at least $s_BB$ for
+\begin{equation}\label{eq:save}
+ s_B=\frac1{12}\Bigl[.7978\Bigl(3Y-15\gamma_2-105\Bigl(\gamma_4+\frac{YB_0}{24}\Bigr)\Bigr)-.01662\,Y\Bigr],\qquad B\le B_0 .
+\end{equation}
+Here $K\int_4^\infty t^4N\,dt\le.01662$ accounts for the frequencies above $4$.
+\begin{center}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+ranges & $Y$ & $M$ & $\gamma_2$ & $\gamma_4$ & $B_0$ & $s_B$\\
+\midrule
+$O_1$ & $.745$ & $2.1909$ & $0$ & $.000457$ & $.09$ & $.1248$\\
+$O_2,O_3$ & $.773$ & $2$ & $0$ & $.000457$ & $.02$ & $.1454$\\
+$B_0,\dots,B_4$ & $.71$ & $2.2361$ & $.00036$ & $.000075$ & $.04$ & $.1314$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Proposition~\ref{prop:signed}]
+Add \eqref{eq:hf}, \eqref{eq:repl}, \eqref{eq:tents}, \eqref{eq:mainterm}, Lemma~\ref{lem:smoothT} and~\eqref{eq:tail}. With $\kappa/\sqrt{1-p}\ge.7978$, $B=pb$ and $\delta=(\delta-cb)+cb$ we obtain~\eqref{eq:signed} if
+\begin{equation}\label{eq:budget}
+\begin{split}
+ \ell&\le\min(.6,\ .7978-c_\delta-\theta),\\
+ \ell_b&\le(.7978-c_\delta)\,c-c_H-.00004-h_b-t_b-(c_B-s_B)\,p_0 .
+\end{split}
+\end{equation}
+The right sides are $.3768$ in the odd and $.5478$ in the mean zero case, and $.01305$ in $O_1$, $.01666$ in $O_2,O_3$, $.01828$ in $B_0,B_1$, $.01944$ in $B_2,B_3,B_4$.
+\end{proof}

@@ -1,0 +1,51 @@
+\section{The dual function and the first bounds}\label{sec:dual}
+Throughout $K=2/\pi$, $\kappa=\sqrt K$, $\pb=1-p$, $d=\sqrt p$, $\sigma=\sqrt{p/\pb}$, $\Gamma=G(d)/d$ and $N(t)=e^{-t^2/2}$. We use $.7978<\kappa<.79789$ and $.636619<K<.63662$. The \emph{odd case} is $0<p\le\frac1{20}$ with $g_I(-x)=-g_I(x)$, the \emph{mean zero case} is $0<p\le\frac1{50}$ with arbitrary predictions. The program \code{constants.py} recomputes the constants of all tables and the other numerical bounds of the text.
+
+The set $I$ is called a \emph{mask}. For a prediction $g$ let $\E g_I\,F$ be the mean over $I$ and $X$. If $\E f=0$, then $\E fg_I=\E f\,(\E_Ig_I-\E g_I)=d\,\E fW\le d\,\E\abs W$. If $f$ is odd, then $\E fg_I$ does not change if $g_I(x)$ is replaced by $(g_I(x)-g_I(-x))/2$, which is odd. So Theorem~\ref{thm:main} follows from
+\begin{equation}\label{eq:goal}
+ \E\abs W<\Gamma\qquad\text{in both cases, for every prediction }g .
+\end{equation}
+
+Let $Y_i=\one_{i\in I}X_i/d$, $X_S=\prod_{i\in S}X_i$, $Y_S=\prod_{i\in S}Y_i$ and $Q_S=\E g_IY_S$. The functions $Y_S$ are orthonormal, so by~\cite[Lemma~2.1]{P} and its consequence~(2.2)
+\begin{equation}\label{eq:Q}
+ \widehat W_\emptyset=0,\qquad\widehat W_S=d^{\abs S-1}Q_S\ (S\ne\emptyset),\qquad\sum_SQ_S^2\le1,\qquad\abs{Q_{\{i\}}}\le d .
+\end{equation}
+In the odd case $Q_S=0$ for even $\abs S$. Changing the sign of a coordinate in all $g_I$ does not change $\E\abs W$, so we may assume $Q_{\{i\}}\ge0$ for all $i$.
+
+\subsection*{The linear part}
+Suppose from now on, for a contradiction, that $\E\abs W\ge\Gamma$. As $\arcsin d\ge d+d^3/6$, we have $\Gamma\ge K(1+p/6)$. Let $y=(\sum_iQ_{\{i\}}^2)^{1/2}$ and let $\epsilon=p$ in the odd case, $\epsilon=d$ in the mean zero case. The coefficients $\widehat W_S$ with $\abs S\ge2$ have a factor at most $\epsilon$, so
+\begin{equation}\label{eq:y2}
+ K^2\Bigl(1+\frac p6\Bigr)^2\le\E W^2\le y^2+\epsilon^2(1-y^2) .
+\end{equation}
+Hence $y^2\ge.4$ in the odd and $y^2\ge.393$ in the mean zero case. For this use $K^2>.405$ and $\epsilon^2\le.0025$ in the odd case and insert $p=\frac1{50}$ in the other. Put
+\[
+ v_i=\frac{Q_{\{i\}}}y\ge0,\qquad B=\sum_iv_i^4,\qquad b=\frac Bp,\qquad U=\sum_iv_iX_i,\qquad T=\sum_iv_iY_i .
+\]
+Then $\abs v=1$, $B>0$, $\E g_IT=y$, and $v_i^2\le p/y^2$ by~\eqref{eq:Q}. Let $x=\E U\sgn W\le\E\abs U$. By Cauchy's inequality
+\[
+ K\Bigl(1+\frac p6\Bigr)\le\E W\sgn W\le xy+\epsilon\Bigl(1-\frac{x^2+y^2}2\Bigr)\le\epsilon+(1-\epsilon)\Bigl(\frac{x+y}2\Bigr)^2 .
+\]
+The first bound for the right side also shows $x>0$. Therefore
+\begin{equation}\label{eq:xy}
+ x+y\ge2\sqrt{\frac{K(1+p/6)-\epsilon}{1-\epsilon}}\ge\begin{cases}1.5787&\text{odd case},\\1.5221&\text{mean zero case},\end{cases}
+\end{equation}
+because the quotient decreases with $p$. To use this we need an upper bound for $\E\abs U$, proved in Section~\ref{sec:moments}.
+
+\begin{proposition}\label{prop:abs}
+If $\abs v=1$ and $v_i^2\le s\le\frac18$ for all $i$, then
+\[
+ \E\abs U\le\kappa+\Bigl[.79789\Bigl(\frac5{12}+.274\,s\Bigr)+.0003\Bigr]B .
+\]
+\end{proposition}
+We use this only in the form $\E\abs U\le\kappa+CB$ with the following larger constants, which suffice:
+\begin{equation}\label{eq:C}
+ (s,C)=(.125,\,.427),\ (.0946,\,.3744)\text{ (odd)},\qquad(.051,\,.345),\ (.0401,\,.345)\text{ (mean zero)}.
+\end{equation}
+Since $B\le\max_iv_i^2$, \eqref{eq:xy} gives $y\ge S-\kappa-Cs$ with $S$ the number in~\eqref{eq:xy}. In the odd case $v_i^2\le p/.4\le.125$, then $y\ge.7274$, so $v_i^2\le p/.7274^2\le.0946$, then $y\ge.74539$. In the mean zero case the same two rounds give $v_i^2\le.051$, $y\ge.7066$, $v_i^2\le.0401$, $y\ge.7103$. Hence
+\begin{equation}\label{eq:m}
+ v_i^2\le m\,p,\qquad b\le m,\qquad m=1.8\text{ (odd)},\quad m=2\text{ (mean zero)},
+\end{equation}
+and, with $C=.3744$ or $C=.345$,
+\begin{equation}\label{eq:ylow}
+ y\ge S-\kappa-C\,p\,b .
+\end{equation}

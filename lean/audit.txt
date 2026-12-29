@@ -1,0 +1,24 @@
+balancedFamily_fiftieth : balancedFamily (1 / 50)
+balancedMean_fiftieth : balancedMean (1 / 50)
+refinedNICD_fiftieth : refinedNICD (1 / 50)
+oddMean_twentieth : oddMean (1 / 20)
+halfspaces_ninetenths : halfspaceBound (9 / 10)
+control_fiftieth : ¬unbalancedMean (1 / 50)
+RandomErasures.verifiedMain : RandomErasures.main
+RandomErasures.verifiedPredictions : RandomErasures.mainPredictions
+RandomErasures.verifiedConjecture : RandomErasures.conjecture
+RandomErasures.verifiedCorollary : RandomErasures.corollary
+RandomErasures.verifiedFlips : RandomErasures.corollaryFlips
+RandomErasures.not_withoutBalance : ¬RandomErasures.withoutBalance
+'ErasureStatement.balancedFamily_fiftieth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.balancedMean_fiftieth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.refinedNICD_fiftieth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.oddMean_twentieth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.halfspaces_ninetenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErasureStatement.control_fiftieth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedPredictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedCorollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.verifiedFlips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomErasures.not_withoutBalance' depends on axioms: [propext, Classical.choice, Quot.sound]

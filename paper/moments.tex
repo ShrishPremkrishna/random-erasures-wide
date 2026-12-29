@@ -1,0 +1,83 @@
+\section{Absolute moments and characteristic functions}\label{sec:moments}
+We use throughout
+\begin{equation}\label{eq:absint}
+ \abs u=K\int_0^\infty\frac{1-\cos(tu)}{t^2}\,dt,\qquad K\int_0^\infty t^{2j}N(t)\,dt=\kappa\,(2j-1)!!,
+\end{equation}
+with $(-1)!!=1$. In particular $\kappa=K\int_0^\infty(1-N(t))\,dt/t^2$ is the mean absolute value of a standard normal variable, and
+\begin{equation}\label{eq:delta}
+ \delta=K\int_0^\infty\frac{\phi(t)-N(t)}{t^2}\,dt .
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:abs}]
+By~\eqref{eq:absint} $\E\abs U-\kappa=K\int_0^\infty(N(t)-\Pi(t))\,dt/t^2$. Let $\mu=\max_iv_i$.
+
+\emph{Low frequencies.} For $\abs x\le\pi/2$
+\begin{equation}\label{eq:coslow}
+ 0\le1-e^{x^2/2}\cos x\le\frac{x^4}{12}+.035\,x^6 .
+\end{equation}
+If $t\mu\le\pi/2$, we multiply over $x=tv_i$ and use $1-\prod_iq_i\le\sum_i(1-q_i)$ for $q_i\in[0,1]$ and $\sum_iv_i^6\le sB$. This gives
+\[
+ N(t)-\Pi(t)\le N(t)\Bigl(\frac{t^4}{12}+.035\,s\,t^6\Bigr)B .
+\]
+By~\eqref{eq:absint} the contribution is at most $\kappa(\frac1{12}+.105s)B$.
+
+\emph{High frequencies.} Let $t\mu>\pi/2$. Then $t\ge\pi/(2\sqrt{1/8})>4.4$ and $t^4B\ge t^4\mu^4>6$. We have $\abs{\cos x}\le e^{-\operatorname{dist}(x,\pi\mathbb Z)^2/2}$. By the inequality of the weighted arithmetic and geometric means, with the weights $v_i^2$,
+\[
+ \abs{\Pi(t)}\le\sum_{v_i\ne0}v_i^2\,\beta_i(t),\qquad\beta_i(t)=\exp\Bigl(-\frac{\operatorname{dist}(tv_i,\pi\mathbb Z)^2}{2v_i^2}\Bigr) .
+\]
+For $tv_i\le\pi/2$ we have $\beta_i(t)=N(t)$. So $N-\Pi\le2N+\sum_iv_i^2\beta_i\one_{tv_i>\pi/2}$, and $2N\le\frac B3t^4N$. The contribution of the latter is at most $\frac{KB}3\int_{4.4}^\infty t^2N\,dt\le.0003B$. For the cells around $tv_i=j\pi$, $j\ge1$, put $tv_i=j\pi+z$ with $\abs z\le\pi/2$. The even part of $(1+z/(j\pi))^{-2}$ in $z$ is at most $1+5z^2/(j\pi)^2$. Hence, with $w=v_i$,
+\[
+ \int_{\pi/(2w)}^\infty\frac{\beta_i(t)}{t^2}\,dt\le\sum_{j\ge1}\frac{w}{j^2\pi^2}\int_{-\infty}^\infty e^{-z^2/(2w^2)}\Bigl(1+\frac{5z^2}{\pi^2}\Bigr)dz=\sqrt{\frac\pi2}\,\frac{w^2}3\Bigl(1+\frac{5w^2}{\pi^2}\Bigr) .
+\]
+Multiply by $Kv_i^2$, use $K\sqrt{\pi/2}=\kappa$ and $w^2\le s$, and sum. This gives $\frac\kappa3(1+5s/\pi^2)B$. Together with the low frequencies this proves the claim, since $\frac1{12}+\frac13=\frac5{12}$ and $.105+\frac5{3\pi^2}<.274$.
+\end{proof}
+
+\subsection*{The sparse law}
+Put $u_i=1-\cos(tv_i/d)$. Then $\phi(t)=\prod_i(1-pu_i)$.
+
+\begin{lemma}\label{lem:char}
+For all $t$, with $a_4,a_6$ from Table~\ref{tab:case},
+\[
+ 0\le\phi(t)-N(t)\le\frac{b\,t^4}{24},\qquad\phi(t)-N(t)\ge N(t)\,b\,(a_4t^4-a_6t^6) .
+\]
+\end{lemma}
+\begin{proof}
+For $0\le u\le2$ the series of the logarithm gives $\frac1p\log(1-pu)\ge-u-\frac p2u^2-\frac{p^2}{3(1-2p)}u^3$. For $p\le\frac1{20}$ the last two coefficients are at most $\frac1{40}$ and $\frac1{1080}$, for $p\le\frac1{50}$ at most $\frac1{100}$ and $\frac1{7200}$. With $u=1-\cos z$ we use the inequality
+\begin{equation}\label{eq:poly}
+ u+\frac{u^2}{40}+\frac{u^3}{1080}+a\,z^4-a'z^6\le\frac{z^2}2\qquad(z\in\R)
+\end{equation}
+for $(a,a')=(.0354,.0007)$ and for $(0,0)$, and in the mean zero case the same with $100$, $7200$ in place of $40$, $1080$ and $(a,a')=(.0391,.001)$. To prove~\eqref{eq:poly} for $z^2\le10$ replace $u$ by its Taylor polynomial of degree ten in $z$, which is an upper bound. For $10\le z^2\le36$ replace first $u^2$ by $2u$ and $u^3$ by $4u$, then $u$ by its Taylor polynomial of degree eighteen. In the mean zero case the ranges are $z^2\le9$ and $9\le z^2\le36$. Both inequalities become polynomial inequalities in $z^2$ on an interval, which are proved by the signs of Bernstein coefficients. For $z^2\ge36$ use $u\le2$.
+
+Take $z=tv_i/d$, multiply by $p$ and sum. As $p\sum_i(v_i/d)^4=b$ and $p\sum_i(v_i/d)^6\le mb$ by~\eqref{eq:m}, we get
+\[
+ \log\phi(t)+\frac{t^2}2\ge0,\qquad\log\phi(t)+\frac{t^2}2\ge b\,(a_4t^4-a_6t^6),
+\]
+since $.0007\cdot1.8=.00126$ and $.001\cdot2=.002$. With $e^x-1\ge x$ this gives the two lower bounds. For the upper bound $\log\phi\le-p\sum_iu_i\le-\frac{t^2}2+\frac{bt^4}{24}$, so $\phi-N=\phi(1-N/\phi)\le1-e^{-bt^4/24}\le bt^4/24$, using $\phi\le1$ and $N\le\phi$.
+\end{proof}
+
+\begin{lemma}\label{lem:sparse}
+$\delta\ge c\,b$.
+\end{lemma}
+\begin{proof}
+Insert Lemma~\ref{lem:char} in~\eqref{eq:delta} and use~\eqref{eq:absint}. This gives $\delta\ge\kappa(a_4-3a_6)b$. The numbers are $.7978(.0354-.00378)>.025$ and $.7978(.0391-.006)>.0264$.
+\end{proof}
+
+\begin{lemma}\label{lem:smoothT}
+$\displaystyle\frac\kappa{\sqrt{1-p}}\,\E\eta(\abs T)\le\Gamma-\frac\kappa{\sqrt{1-p}}\,\delta+c_H\,b .$
+\end{lemma}
+\begin{proof}
+The even function $u\mapsto\eta(\abs u)$ vanishes at $0$, and half its second derivative is a unit mass at zero minus the density $\frac{\sigma^2}2\abs se^{-\sigma^2s^2/2}$. The total mass is zero, so by~\eqref{eq:absint}
+\[
+ \eta(\abs u)=K\int_0^\infty\frac{1-\cos(tu)}{t^2}\,M\Bigl(\frac t\sigma\Bigr)dt,
+\]
+\[
+ M(z)=1-\int_0^\infty se^{-s^2/2}\cos(zs)\,ds=z\int_0^\infty e^{-s^2/2}\sin(zs)\,ds .
+\]
+We have $M\ge0$, since $e^{-s^2/2}$ decreases. Moreover $M\ge1$ on $[\frac32,\infty)$: from $\sin x\ge x-\frac{x^3}6+\frac{x^5}{120}-\frac{x^7}{5040}$ one gets $M(\frac32)>1.07$, and $M'=z+(\frac1z-z)M$ equals $\frac1z>0$ wherever $M=1$.
+
+For a standard normal variable $\xi$ the number $\frac\kappa{\sqrt{1-p}}\E\eta(\abs\xi)$ is $\frac Kd\arctan\sigma=\frac Kd\arcsin d=\Gamma$. Therefore
+\[
+ \frac\kappa{\sqrt{1-p}}\E\eta(\abs T)=\Gamma-\frac{\kappa K}{\sqrt{1-p}}\int_0^\infty\frac{\phi-N}{t^2}M\Bigl(\frac t\sigma\Bigr)dt\le\Gamma-\frac\kappa{\sqrt{1-p}}\delta+\frac{\kappa K}{\sqrt{1-p}}\int_0^{3\sigma/2}\frac{bt^2}{24}\,dt .
+\]
+The last term is $\kappa K\frac3{64}\sigma^4b/d$. At $p_0$ it is below $.0003b$ and $.00008b$ in the two cases. Table~\ref{tab:case} has slightly larger numbers.
+\end{proof}

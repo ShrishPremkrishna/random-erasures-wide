@@ -1,0 +1,69 @@
+\section{Subtracting the smoothed sign}\label{sec:smooth}
+\begin{proof}[Proof of Proposition~\ref{prop:smooth}]
+\emph{The pointwise cost.} We first show
+\begin{equation}\label{eq:rho}
+ 2\rho(u)\le\varepsilon u^2\qquad(u\ge0).
+\end{equation}
+Put $\eta_1(x)=\int_0^xe^{-s^2/2}ds$, so $\sigma\eta(u)=\eta_1(\sigma u)$. As $.4765\,\sigma\le\varepsilon$ in both cases, it suffices that $2(x-\eta_1(x))\le.4765\,x^2$. For $x\le1.4295$ use $\eta_1(x)\ge x-\frac{x^3}6$. For larger $x$ use $\eta_1(x)\ge\eta_1(1.4295)\ge1.0555$, by the Taylor polynomial of degree seven, and $x-1.0555\le\frac{x^2}{4\cdot1.0555}\le\frac{.4765}2x^2$.
+
+Now let $u\ge0$, which is enough by symmetry, and $z=-q/k$. The claim~\eqref{eq:cost} is $\abs{\eta(u)-z}\le\abs{u-z}-\rho(u)+\varepsilon z^2$. For $z\le\eta(u)$ it is clear. For $z\ge u$ it says $2\rho(u)\le\varepsilon z^2$. For $\eta(u)<z<u$ it says $2(z-\eta(u))\le\varepsilon z^2$, and $\eta(u)\ge\eta(z)$. Both follow from~\eqref{eq:rho}.
+
+\emph{The cutoff.} Let $u\ne0$. By~\eqref{eq:absint} and an integration by parts
+\[
+ u\,s_L(u)-\abs u=K\Bigl(\int_L^\infty\frac{\cos(tu)}{t^2}\,dt-\frac{\cos(Lu)}L\Bigr),\qquad\Bigl|\int_L^\infty\frac{\cos(tu)}{t^2}\,dt\Bigr|\le\frac2{\abs u L^2} .
+\]
+Write $\rho(u)=u\,\zeta(u)$ with $\zeta(u)=1-\int_0^1e^{-\sigma^2r^2u^2/2}dr$. Then $0\le\zeta(u)\le\frac{\sigma^2u^2}6$, so
+\[
+ s_L(u)\rho(u)-\abs{\rho(u)}=\zeta(u)\bigl(u\,s_L(u)-\abs u\bigr)\le\frac{K\sigma^2\abs u}{3L^2}-\frac KL\,\zeta(u)\cos(Lu) .
+\]
+Let $\xi$ be a standard normal variable and $0\le\lambda\le\sigma$, so $\lambda^2\le.0527$. Then $\E e^{-\lambda^2U^2/2}\cos(LU)=\E_\xi\Pi(L+\lambda\xi)$, and we claim
+\[
+ \abs{\Pi(L+\lambda\xi)}\le e^{-.047L^2}e^{\xi^2/4} .
+\]
+If $\abs{\lambda\xi}\ge.1L$, then $\frac{\xi^2}4\ge\frac{.01L^2}{4\cdot.0527}>.047L^2$. Otherwise $t=L+\lambda\xi\in[.9L,1.1L]$, $Bt^2\le3.5$, and by~\eqref{eq:abscos} $\abs{\Pi(t)}\le e^{-(.5-.315)t^2}\le e^{-.14L^2}$. Since $\E e^{\xi^2/4}=\sqrt2$, we get $\abs{\E\zeta(U)\cos(LU)}\le2.5\,e^{-.047L^2}$. With $\E\abs U\le1$, $L^2=2.89/B$, $L\ge1$ and $B\le.009$, we get the following bound. Here $2.5\,e^{-.13583/B}/B$ increases with $B$ and is below $.0001$ at $B=.009$, and we use the larger number $.000556$.
+\[
+ \E\bigl[s_L(U)\rho(U)-\abs{\rho(U)}\bigr]\le K\Bigl(\frac{\sigma^2}{8.67}+.000556\Bigr)B .
+\]
+With $B=pb$ and the factor $k_0$ this is at most $.00018b$ in the odd and $.00003b$ in the mean zero case.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Let $e_S$ be the coefficients of $\frac\kappa{\sqrt{1-p}}\eta(U)$ minus $d^{\abs S-1}H_S$. Then
+\[
+ \Bigl(\sum_S\Bigl(\frac{25}{16}\Bigr)^{(\abs S-3)_+}e_S^2\Bigr)^{1/2}\le.085\,p\sqrt b .
+\]
+\end{lemma}
+\begin{proof}
+Let $\beta=\frac54$ and $\nu_i=dtv_i$. We use $\frac{\kappa d}{\sqrt{1-p}}\eta(u)=K\int_0^\infty e^{-\pb t^2/2}\sin(dtu)\frac{dt}t$ and the identity $e^{-\pb t^2/2}=N(t)\prod_ie^{\nu_i^2/2}$. They give
+\[
+ \frac{\kappa d}{\sqrt{1-p}}\,\eta(U)-\sum_Sd^{\abs S}H_SX_S=K\int_0^\infty N(t)\im\Bigl[\prod_ie^{\nu_i^2/2}(\cos \nu_i+\ii X_i\sin \nu_i)-\prod_i(1+\ii \nu_iX_i)\Bigr]\frac{dt}t .
+\]
+The norm with the weights $\beta^{2\abs S}$, which is not smaller, is a Euclidean norm of tensor products of the vectors $e^{\nu_i^2/2}(\cos \nu_i,\beta\sin \nu_i)$ and $(1,\beta \nu_i)$. Both have length at most $e^{\beta^2\nu_i^2/2}$. Their difference has length at most $\beta e^{\nu_i^2/2}\abs{(1+\ii \nu_i)e^{-\ii \nu_i-\nu_i^2/2}-1}\le\frac\beta3e^{\nu_i^2/2}\abs{\nu_i}^3$, since the derivative of $(1+\ii\nu)e^{-\ii\nu-\nu^2/2}$ has modulus at most $\nu^2$. Exchange one factor at a time and use $\sum_i\abs{v_i}^3\le\sqrt B$. The integral is at most
+\[
+ K\int_0^\infty N(t)\,\frac{\beta d^3t^3\sqrt B}3\,e^{\beta^2pt^2/2}\,\frac{dt}t=\frac{\beta\kappa\,d^3\sqrt B}{3(1-\beta^2p)^{3/2}} .
+\]
+Divide by $d$ and use $\sqrt B=d\sqrt b$. The number is $\frac{5\kappa d}{12(1-25p/16)^{3/2}}<.085$ at $p=\frac1{20}$.
+\end{proof}
+
+\begin{lemma}\label{lem:norm}
+Let $b\le.18$, $r\ge0$ and $\kappa-y\le r^2$. Then $(\kappa-y)^2\le(r+.236)^2(D+c\,b)$.
+\end{lemma}
+\begin{proof}
+Let $\omega=1-g_I\sgn T$ as before. Then $\E\abs T-y=\E\omega\abs T=A+\E\omega(\abs T-2)_+$. By Cauchy's inequality, $\omega\le2$ and $\omega\one_{\abs T>2}\le\frac12\omega\min(\abs T,2)$ the last mean is at most $(A\,\E(\abs T-2)_+^2)^{1/2}$, and $(x-2)_+^2\le\frac{x^4}{64}$. As $\E T^4\le3+b<3.54$, it is at most $.236\sqrt A$. Let $E=\delta+A=D+cb$. Then $E\le\kappa-y\le E+.236\sqrt E$. The first inequality gives $\sqrt E\le r$, so the second gives $\kappa-y\le(r+.236)\sqrt E$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:resid}]
+Let $\lambda=\frac y\kappa\le1$. Then $k\,\eta(U)=\lambda\frac\kappa{\sqrt{1-p}}\eta(U)$. Since $Q_{\{i\}}=yv_i=\lambda H_{\{i\}}$, the coefficients of $P=W-k\eta(U)$ in the degrees zero and one are $-\lambda e_S$. In the degrees $j\ge3$ they are
+\[
+ d^{j-1}(Q_S-H_S)+(1-\lambda)d^{j-1}H_S-\lambda e_S .
+\]
+Moreover $(\frac{25}{16})^{j-3}p^{j-1}\le p^2\tau^{j-3}$ because $\frac{25p}{16}\le.08$. For positive weights $w_1+w_2+w_3=1$ we have $(x_1+x_2+x_3)^2\le\sum_ix_i^2/w_i$, so by Lemma~\ref{lem:compare}
+\[
+ \np P^2\le p^2\Bigl(\frac{\nst{Q-H}^2}{w_1}+\frac{(1-\lambda)^2\nst H^2}{w_2}+\frac{.085^2\,b}{w_3}\Bigr) .
+\]
+Here $\nst H^2\le\sum_{j\ge3}\tau^{j-3}\gamma_j^2/j!\le.16$. Lemma~\ref{lem:norm} with $r=.145$ in the odd case, where $\kappa-y<.021$, and $r=.274$ in the mean zero case, where $\kappa-y<.075$, bounds $(1-\lambda)^2=\frac\pi2(\kappa-y)^2$. For~\eqref{eq:star} use the weights $.493$ and $.507$. With
+\[
+ (w_1,w_2,w_3)=(.923,\,.0201,\,.0569)\text{ (odd)},\qquad(.916,\,.0275,\,.0565)\text{ (mean zero)}
+\]
+the coefficients of $b$ and $D$ are below $2.235$, $32.6$ in the odd and $2.269$, $33.4$ in the mean zero case.
+\end{proof}

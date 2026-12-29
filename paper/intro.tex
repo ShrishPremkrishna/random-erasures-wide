@@ -1,0 +1,56 @@
+\section{The results}\label{sec:intro}
+Let $X$ be uniform on $\{-1,1\}^n$ and let $I$ be a random set of coordinates, independent of $X$, that contains each coordinate independently with probability $p$. We see $I$ and the bits $X_I=(X_i)_{i\in I}$. For $f:\{-1,1\}^n\to[-1,1]$ put
+\[
+ \V_p(f)=\E\bigl|\E[f(X)\mid I,X_I]\bigr|=\max_g\E f(X)\,g_I(X),\qquad G(t)=\frac2\pi\arcsin t ,
+\]
+where the maximum is over all \emph{predictions}: families of functions $g_I:\{-1,1\}^n\to[-1,1]$ such that $g_I$ depends only on the coordinates in $I$, see~\cite[Section~1]{P}. For majority on $n$ bits, $n$ odd, $\V_p$ tends to $G(\sqrt p)$ as $n\to\infty$, see~\cite[Section~5.1]{OW} and~\cite[Section~1.4]{KKM}.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge0$ and $f:\{-1,1\}^n\to[-1,1]$.
+\begin{enumerate}
+\item If $\E f(X)=0$ and $0<p\le1/50$, then $\V_p(f)<\frac2\pi\arcsin\sqrt p$.
+\item If $f$ is odd and $0<p\le1/20$, then $\V_p(f)<\frac2\pi\arcsin\sqrt p$.
+\end{enumerate}
+\end{theorem}
+
+A \emph{halfspace} is a function $f(x)=\sgn(a\cdot x-t)$ with $a\in\R^n$, $t\in\R$ and one fixed value $1$ or $-1$ at all ties $a\cdot x=t$. Its noise stability is $S_r(f)=\sum_Ar^{\abs A}\widehat f_A^{\,2}$ with $\widehat f_A=\E f(X)\prod_{i\in A}X_i$.
+
+\begin{corollary}\label{cor:half}
+Every halfspace, in every dimension, with any threshold and either value at ties, satisfies $S_r(f)>\frac2\pi\arcsin r$ for $\frac9{10}\le r<1$. Equivalently, for $0<\varepsilon\le1/20$ independent flips of the bits with probability $\varepsilon$ change its value with probability less than $\frac2\pi\arcsin\sqrt\varepsilon$.
+\end{corollary}
+
+Our first paper~\cite{P} proves the same statements for $p\le1/40000$ in part~(i), $p\le1/5000$ in part~(ii) and $1-1/2500\le r<1$ in the corollary. The present ranges are $800$ and $250$ times as long, and most of the proof is different.
+
+Kamath, Kumar and Manurangsi~\cite[Conjecture~2]{KKM} conjectured $\V_p(f)\le G(\sqrt p)$ for all $0<p<\frac12$, all odd $n$ and all $f$ of mean zero with values $\pm1$. Theorem~\ref{thm:main}(i) proves this for $p\le1/50$, with strict inequality. Gopi~\cite[Conjecture~3]{Go} conjectured $S_r(f)\ge\frac2\pi\arcsin r$ for all halfspaces and $0\le r\le1$. By Theorem~\ref{thm:main} no function of mean zero exceeds the limit of majorities if $p\le1/50$, and no odd function does if $p\le1/20$. This does not say that majority is best among the functions on $n$ bits. For fixed odd $n\ge5$ it is not, except for small $p$: Ivanisvili and Xie~\cite{IX} found a halfspace on five bits that beats majority at $p=\frac25$, and by~\cite[Theorem~9]{KKM} for every odd $n\ge5$ an odd halfspace beats majority on $n$ bits for all $p$ between $4/((n-3)^2+6)$ and $\frac12$.
+
+AI systems found the proofs and wrote the paper. Every statement of ours is proved in Lean. Results of others that we only cite are not. No person has checked the paper. Section~\ref{sec:formal} describes the formal proof.
+
+\subsection{What was known}\label{sec:background}
+Yang~\cite{Yang} introduced the model with erasures. The bound $\V_p(f)\le\sqrt p$ for $f$ of mean zero is~\cite[Theorem~5.2]{OW}, credited there also to O'Donnell and to Yang. For $p\ge\frac12$ dictators are optimal~\cite[Theorem~5.1]{OW}. For $p<\frac12$ O'Donnell and Wright expected majority to be best, and the question is in O'Donnell's list of open problems~\cite{List}. After the counterexamples for fixed $n$, \cite{KKM} replaced the majority on $n$ bits by its limit. For each odd $n$ majority is best for $p$ below some $p_0(n)>0$~\cite[Theorem~7]{IX}, for $n\ge5$ at least for $p<2/((n+2)(n-1))$~\cite[Theorem~10(iii)]{KKM}. If $f$ has mean zero and all its influences are small, depending on $p$ and $\eta$, then $\V_p(f)\le G(\sqrt p)+\eta$ for every $p$, by the theorem ``Majority is Most Predictable'' of Mossel~\cite[Theorem~1.1]{Mos}.
+
+Without a condition on influences Wen~\cite[Theorem~8.1]{Wen} proved $\V_p(f)\le\frac2\pi\sqrt{p/(1-2p)}+4p$ for $0<p<\frac12$ and all $f$ of mean zero with values in $[-1,1]$. Eriksson~\cite[Theorem~2]{Er} proved that the supremum over $f$ of mean zero with values $\pm1$ is $\frac2\pi\sqrt p+\frac1{3\pi}p^{3/2}+O(p^{31/20})$ as $p\to0$. Both authors point out that the exact inequality stays open. The first exact inequality on a range of $p$ that does not depend on $n$ that we know of is in~\cite{P}.
+
+For halfspaces, Peres~\cite{Peres} proved that flips with probability $\varepsilon$ change the value with probability $O(\sqrt\varepsilon)$. Shmalo~\cite{Shmalo} obtained the bound $\frac2\pi\sqrt\varepsilon+C\varepsilon^{3/5}$, and Schlesinger~\cite{Schl} one with another error term, in Lean. Eriksson~\cite{Er} proved $\sqrt{\varepsilon/2}$ for all $\varepsilon\le\frac12$, and the two terms above for the supremum over halfspaces. For halfspaces of mean zero and odd $n\ge5$, \cite[Theorem~10(i)]{KKM} gives $S_r(f)\ge S_r(\mathrm{Maj}_n)$ for $r>1-8/((n+7)(n-1))$. The strict inequality $S_r(f)>\frac2\pi\arcsin r$ on some interval $r_0\le r<1$ is Theorem~1.1 of~\cite{N}, without a value for $r_0$. By Theorem~1.2 there it holds for all $0<r<1$ if $\max_i\abs{a_i}/\abs a$ is below an absolute constant, also without a value. For other $r$ it is proved at $r=\frac12$ in~\cite{Nh}, and in~\cite{Ng} for all halfspaces with $a\ne0$ and small $r>0$ (without an explicit bound), for all halfspaces and $\abs{r-\frac12}\le10^{-22}$, and for all $0<r<1$ if $t=0$, there are no ties and one $a_i^2$ is at least $\frac{19}{29}$ of the sum of all.
+
+We searched arXiv, AIRR.SCIENCE, Zenodo, Hexagon, GitHub and the web on December 28, 2026, and the papers that OpenAlex lists as citing~\cite{IX,KKM,OW,Yang}, for the exact inequality on a range of $p$ that does not depend on $n$. Outside~\cite{P} we found it stated only as a conjecture or an open question. The search was not exhaustive.
+
+\subsection{The idea}\label{sec:idea}
+Write $d=\sqrt p$, $\kappa=\sqrt{2/\pi}$ and $\Gamma=G(d)/d$. For $f$ of mean zero $\E fg_I=d\,\E fW$ with the \emph{dual function}
+\[
+ W(x)=\frac{\E_Ig_I(x)-\E g_I(X)}d ,
+\]
+so it suffices to prove $\E\abs W<\Gamma$ for every prediction $g$. As in the proofs of Wen and Eriksson and in~\cite{P}, one direction $v$ is taken from the linear coefficients of the prediction. Let $yv$ be the vector of the linear coefficients of $W$, with $\abs v=1$, and put
+\[
+ U=v\cdot X,\qquad T=\frac1d\sum_{i\in I}v_iX_i,\qquad b=\frac1p\sum_iv_i^4,\qquad\delta=\kappa-\E\abs T .
+\]
+Both $U$ and $T$ have variance one. The \emph{sparse absolute moment} $\E\abs T$ is smaller than the Gaussian value $\kappa$ by at least a constant times $b$ (\cite[Lemma~6.1]{Wen} with $\kappa(1-2p)^{-1/2}$ in place of $\kappa$, \cite[Lemma~2]{Er}, \cite[(4.2)]{P}). This surplus $\delta$ is what we can spend.
+
+\emph{What stopped the first proof.} There $f$ and $g$ are compared, each in its own space, with the same polynomial in the direction $v$. What remains is the scalar product of two remainders in the degrees from two or three on. In the degrees from three on each remainder is bounded by square roots of losses, the one of $f$ with constants $25$ and $6$, the one of $g$ with $70$ and $10$. Their product and an error from the comparison for each fixed $I$ have to be absorbed by a loss $.019b$. With these constants this works for $p\le1/5000$ if $f$ is odd, and for $p\le1/40000$ if the degree two is present.
+
+\emph{What removes it.} In the new proof $f$ does not occur. We bound $\E\abs W$ itself by a perturbation of $\E\abs{kU}$ for a number $k>0$. Three steps are different.
+\begin{itemize}
+\item \emph{An extra random set before Jensen's inequality.} Write $W=kU+P$. We expand the absolute value to second order in $P$, and for the error term we need damping at high frequencies. We withhold each bit once more, independently with probability $\frac15$, and keep in $P$ only the terms without withheld bits, multiplied by powers of $\frac54$. The mean over the withheld sets gives $P$ back, so by Jensen's inequality $\E\abs W$ can only grow. Now the withheld bits are independent of the perturbation and damp the high frequencies (Lemma~\ref{lem:perturb}).
+\item \emph{The sparse absolute moment pays for it.} At frequencies above $1.7(\sum_iv_i^4)^{-1/2}$ the damping factor is at most the characteristic function of $T$ at $2d$ times the frequency. The integral of the latter is, up to a Gaussian tail, a part of the integral for $\delta$. So the remainder on the ordinary cube is paid with a fraction $.368$ or $.23$ of the surplus of the sparse law.
+\item \emph{The derivative against $g$ in one piece.} The first order term is $\E W(X)s(U)$, where $s$ is a truncated sine integral that approximates the sign. It is not expanded in degrees. We average the hidden bits, replace $g_I$ by $\sgn T$, which costs nothing, and add one coordinate after another in an exact identity for $\sin(t\abs z)$ (Proposition~\ref{prop:signed}).
+\end{itemize}
+First take $k=y$, so that $P$ has no linear part. Since $\E P^2=O(p)$, or $O(p^2)$ for odd $g$, this shows $b<.18$. Then subtract a multiple of the smoothed sign $\int_0^Ue^{-\sigma^2s^2/2}\,ds$, $\sigma^2=p/(1-p)$, in place of a multiple of $U$. The new remainder has norm $d$ or $p$ times $O(\sqrt{b+\delta+A})$, where $A$ measures how much $g_I$ disagrees with $\sgn T$ (Section~\ref{sec:assembly}), by a duality argument on the space of the revealed bits (Section~\ref{sec:test}). Its square is $p$ or $p^2$ times $O(b+\delta+A)$ and is absorbed. We do not know a source for this combination in the prediction problem. The comparison in Section~\ref{sec:test} uses a majorant of the absolute value of the type of Beurling and Selberg, see Vaaler~\cite{Va}.
