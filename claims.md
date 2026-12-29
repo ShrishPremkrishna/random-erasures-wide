@@ -1,6 +1,6 @@
 # From the paper to the Lean statements
 
-This index goes through the paper in order. It names for each statement of ours the Lean declaration that proves it and compares hypotheses and constants. Every statement of ours is proved in Lean, and results of others that we only cite are not. The text follows the formal proof with the same constants, except where a row says otherwise.
+This index goes through the paper in order. It names for each statement of ours the Lean declaration that proves it and compares hypotheses and constants. Every statement of ours is proved in Lean, those cited from our earlier papers in the Lean proofs of those papers, and results of others that we only cite are not. The text follows the formal proof with the same constants, except where a row says otherwise.
 
 Names are relative to `Halfspace.Erasure.Wide`, except those of `Challenge` and `Solution`, which are relative to `RandomErasures`, those that begin with `ErasureStatement`, and those of the folders `Half`, `Erasure` and `Common`. The column File gives the file in the folder [lean](lean/README.md). `make check` looks up the names there. In Lean a statement that is used in both cases, such as `Signed`, is a definition with the constants as parameters. The theorems beside it prove it for the constants of the tables.
 
